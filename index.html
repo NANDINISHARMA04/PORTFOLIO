@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nandini Sharma — iOS Dev & Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Clash+Display:wght@400;500;600;700&family=Fragment+Mono:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --bg:#07070d;
+  --bg2:#0c0c16;
+  --surface:#111120;
+  --s2:#171728;
+  --pink:#ff2d78;
+  --cyan:#00f5d4;
+  --purple:#a855f7;
+  --yellow:#faff00;
+  --orange:#ff6b35;
+  --blue:#3b82f6;
+  --text:#f8f8ff;
+  --muted:#6b7280;
+  --muted2:#9ca3af;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.12);
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:15px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* ─── NOISE TEXTURE ─── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:0.6;
+}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:1.2rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;
+  backdrop-filter:blur(24px);
+  background:rgba(7,7,13,0.7);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Unbounded',sans-serif;
+  font-size:14px;font-weight:700;letter-spacing:1px;
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{
+  text-decoration:none;font-size:12px;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--muted2);
+  transition:color 0.2s;font-weight:500;
+}
+.nav-links a:hover{color:var(--cyan);}
+.nav-cta{
+  padding:8px 20px;
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  border:none;color:#fff;font-family:'DM Sans',sans-serif;
+  font-size:12px;font-weight:600;letter-spacing:1px;
+  text-transform:uppercase;border-radius:100px;cursor:pointer;
+  text-decoration:none;transition:opacity 0.2s,transform 0.2s;
+}
+.nav-cta:hover{opacity:0.85;transform:scale(1.03);}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:8rem 3rem 4rem;
+  position:relative;overflow:hidden;
+}
+.hero-glow-1{
+  position:absolute;top:-20%;left:-10%;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(168,85,247,0.18) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-glow-2{
+  position:absolute;bottom:-10%;right:-5%;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,45,120,0.15) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-glow-3{
+  position:absolute;top:30%;right:20%;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,245,212,0.08) 0%,transparent 65%);
+  pointer-events:none;
+}
+
+.hero-inner{position:relative;z-index:2;width:100%;max-width:1300px;margin:0 auto;}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:100px;padding:6px 16px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;color:var(--cyan);letter-spacing:1px;
+  margin-bottom:2rem;
+  opacity:0;animation:fadeUp 0.7s ease 0.1s forwards;
+}
+.hero-badge-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 8px var(--cyan);
+  animation:pulse 2s ease infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+
+.hero-name{
+  font-family:'Unbounded',sans-serif;
+  font-size:clamp(52px,8vw,110px);
+  font-weight:900;line-height:0.92;
+  letter-spacing:-3px;
+  margin-bottom:0.4rem;
+  opacity:0;animation:fadeUp 0.7s ease 0.25s forwards;
+}
+.hero-name .grad{
+  background:linear-gradient(135deg,var(--pink) 0%,var(--purple) 50%,var(--cyan) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-size:200%;
+  animation:gradShift 4s ease infinite;
+}
+@keyframes gradShift{0%{background-position:0%;}50%{background-position:100%;}100%{background-position:0%;}}
+
+.hero-role{
+  font-family:'JetBrains Mono',monospace;
+  font-size:clamp(14px,2vw,20px);
+  color:var(--muted2);
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:2rem;
+  opacity:0;animation:fadeUp 0.7s ease 0.4s forwards;
+}
+.hero-role span{color:var(--yellow);}
+
+.hero-bio{
+  font-size:16px;color:var(--muted2);
+  max-width:520px;line-height:1.85;
+  margin-bottom:2.5rem;
+  opacity:0;animation:fadeUp 0.7s ease 0.55s forwards;
+}
+
+.hero-stats{
+  display:flex;gap:2.5rem;margin-bottom:2.5rem;
+  flex-wrap:wrap;
+  opacity:0;animation:fadeUp 0.7s ease 0.65s forwards;
+}
+.hero-stat{
+  position:relative;
+}
+.hero-stat-num{
+  font-family:'Unbounded',sans-serif;
+  font-size:36px;font-weight:700;
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  display:block;line-height:1;
+}
+.hero-stat-lbl{
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);margin-top:4px;
+}
+
+.hero-buttons{
+  display:flex;gap:1rem;align-items:center;flex-wrap:wrap;
+  opacity:0;animation:fadeUp 0.7s ease 0.75s forwards;
+}
+.btn-main{
+  padding:14px 32px;
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  color:#fff;text-decoration:none;
+  font-size:12px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;border-radius:100px;
+  transition:transform 0.2s,box-shadow 0.2s;
+  box-shadow:0 0 30px rgba(168,85,247,0.3);
+}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(255,45,120,0.4);}
+.btn-outline{
+  padding:14px 32px;
+  border:1px solid rgba(255,255,255,0.15);
+  color:var(--text);text-decoration:none;
+  font-size:12px;font-weight:500;letter-spacing:2px;
+  text-transform:uppercase;border-radius:100px;
+  transition:border-color 0.2s,color 0.2s;
+  backdrop-filter:blur(10px);
+}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan);}
+
+/* ─── HERO FLOATING CARDS ─── */
+.hero-float{
+  position:absolute;right:3rem;top:50%;
+  transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:1rem;
+  opacity:0;animation:fadeLeft 0.9s ease 0.85s forwards;
+}
+@keyframes fadeLeft{from{opacity:0;transform:translateY(-50%) translateX(40px);}to{opacity:1;transform:translateY(-50%) translateX(0);}}
+
+.float-card{
+  background:rgba(17,17,32,0.8);
+  border:1px solid var(--border2);
+  border-radius:16px;
+  padding:16px 20px;
+  backdrop-filter:blur(20px);
+  min-width:200px;
+}
+.float-card-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.float-card-val{font-size:24px;font-weight:700;font-family:'Unbounded',sans-serif;}
+.float-card-sub{font-size:10px;color:var(--muted);margin-top:2px;}
+
+.float-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(0,245,212,0.08);
+  border:1px solid rgba(0,245,212,0.2);
+  border-radius:100px;padding:6px 14px;
+  font-size:11px;color:var(--cyan);
+  font-family:'JetBrains Mono',monospace;
+  align-self:flex-start;
+}
+
+/* ─── MARQUEE ─── */
+.marquee-wrap{
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:14px 0;overflow:hidden;
+  background:rgba(255,255,255,0.02);
+  position:relative;z-index:2;
+}
+.marquee-track{
+  display:flex;gap:3rem;
+  animation:marquee 20s linear infinite;
+  white-space:nowrap;
+}
+.marquee-item{
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;color:var(--muted2);flex-shrink:0;
+}
+.marquee-sep{color:var(--pink);margin:0 0.5rem;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ─── SECTIONS ─── */
+section{padding:7rem 3rem;position:relative;}
+.container{max-width:1200px;margin:0 auto;}
+
+.tag{
+  display:inline-block;
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--cyan);
+  background:rgba(0,245,212,0.07);
+  border:1px solid rgba(0,245,212,0.15);
+  border-radius:100px;padding:5px 14px;
+  margin-bottom:1.2rem;
+}
+.section-h{
+  font-family:'Unbounded',sans-serif;
+  font-size:clamp(32px,5vw,56px);
+  font-weight:700;line-height:1.05;
+  letter-spacing:-2px;
+  margin-bottom:0.5rem;
+}
+.section-h .hi{
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.section-sub{font-size:14px;color:var(--muted2);max-width:480px;line-height:1.8;margin-bottom:3.5rem;}
+
+/* ─── SKILLS BENTO ─── */
+#skills{background:var(--bg2);}
+
+.bento{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  grid-template-rows:auto;
+  gap:12px;
+}
+.bento-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:2rem;
+  transition:border-color 0.3s,transform 0.3s,box-shadow 0.3s;
+  position:relative;overflow:hidden;
+}
+.bento-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.02),transparent);
+  pointer-events:none;
+}
+.bento-card:hover{
+  border-color:rgba(168,85,247,0.4);
+  transform:translateY(-4px);
+  box-shadow:0 20px 60px rgba(168,85,247,0.12);
+}
+.bc-1{grid-column:span 2;}
+.bc-2{grid-column:span 2;}
+.bc-3{grid-column:span 2;}
+.bc-4{grid-column:span 3;}
+.bc-5{grid-column:span 3;}
+.bc-6{grid-column:span 2;}
+.bc-7{grid-column:span 2;}
+.bc-8{grid-column:span 2;}
+
+.bento-icon{
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;margin-bottom:1rem;
+}
+.bi-pink{background:rgba(255,45,120,0.12);border:1px solid rgba(255,45,120,0.2);}
+.bi-cyan{background:rgba(0,245,212,0.1);border:1px solid rgba(0,245,212,0.2);}
+.bi-purple{background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.2);}
+.bi-yellow{background:rgba(250,255,0,0.08);border:1px solid rgba(250,255,0,0.2);}
+.bi-orange{background:rgba(255,107,53,0.1);border:1px solid rgba(255,107,53,0.2);}
+
+.bento-title{font-size:16px;font-weight:700;margin-bottom:0.4rem;}
+.bento-desc{font-size:12px;color:var(--muted2);line-height:1.7;margin-bottom:1rem;}
+.chips{display:flex;flex-wrap:wrap;gap:5px;}
+.chip{
+  font-size:10px;padding:3px 10px;
+  border-radius:100px;border:1px solid var(--border2);
+  color:var(--muted2);font-family:'JetBrains Mono',monospace;
+  background:rgba(255,255,255,0.03);
+  transition:all 0.2s;
+}
+.bento-card:hover .chip{border-color:rgba(168,85,247,0.3);color:var(--purple);}
+
+/* Big number in bento */
+.big-num{
+  font-family:'Unbounded',sans-serif;
+  font-size:clamp(40px,6vw,72px);
+  font-weight:900;line-height:1;
+  letter-spacing:-3px;
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+
+/* ─── PROJECTS ─── */
+#projects{background:var(--bg);}
+
+.project-grid{display:flex;flex-direction:column;gap:2px;}
+
+.pcard{
+  display:grid;grid-template-columns:1fr 1fr;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;
+  overflow:hidden;
+  transition:border-color 0.3s;
+  margin-bottom:16px;
+}
+.pcard:hover{border-color:rgba(255,45,120,0.3);}
+.pcard.rev{direction:rtl;}
+.pcard.rev>*{direction:ltr;}
+
+.pcard-vis{
+  background:var(--s2);
+  min-height:360px;
+  display:flex;align-items:center;justify-content:center;
+  padding:2rem;position:relative;overflow:hidden;
+}
+.pcard-body{padding:3rem;display:flex;flex-direction:column;justify-content:space-between;}
+
+.pcard-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;color:var(--muted);letter-spacing:2px;margin-bottom:0.4rem;
+}
+.pcard-type{
+  display:inline-block;font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  border:1px solid var(--border2);color:var(--muted2);
+  padding:5px 12px;border-radius:100px;margin-bottom:1rem;
+}
+.pcard-title{
+  font-family:'Unbounded',sans-serif;
+  font-size:clamp(22px,3vw,32px);font-weight:700;
+  line-height:1.1;letter-spacing:-1px;margin-bottom:1rem;
+}
+.pcard-desc{font-size:13px;color:var(--muted2);line-height:1.9;margin-bottom:1.5rem;}
+
+.tech-stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.5rem;}
+.tech{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;padding:4px 10px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:6px;color:var(--cyan);
+}
+
+.highlights{list-style:none;margin-bottom:1.5rem;}
+.highlights li{
+  font-size:12px;color:var(--muted2);
+  padding:5px 0 5px 16px;position:relative;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.highlights li::before{content:'↳';position:absolute;left:0;color:var(--pink);font-size:10px;}
+
+.plink{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  font-weight:700;color:var(--text);text-decoration:none;
+  transition:color 0.2s;
+}
+.plink:hover{color:var(--cyan);}
+.plink::after{content:'↗';font-size:14px;}
+
+/* Project mockups */
+.pmock{
+  width:180px;
+  background:rgba(7,7,13,0.9);
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,0.1);
+  padding:16px 14px;
+  position:relative;z-index:2;
+  box-shadow:0 30px 80px rgba(0,0,0,0.5);
+}
+.pm-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.pm-title{font-size:12px;font-weight:700;}
+.pm-dot{width:7px;height:7px;border-radius:50%;}
+
+/* Green proctoring mock */
+.scan-box{
+  height:60px;background:rgba(0,25,10,0.8);border-radius:10px;
+  border:1px solid rgba(0,245,100,0.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;color:rgba(0,245,100,0.7);letter-spacing:2px;
+  margin-bottom:8px;position:relative;overflow:hidden;
+}
+.scan-line-anim{
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:rgba(0,245,100,0.5);
+  animation:scanDown 2s linear infinite;
+}
+@keyframes scanDown{from{top:0;}to{top:100%;}}
+
+.tbar-row{margin-bottom:8px;}
+.tbar-top{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-bottom:4px;}
+.tbar-bg{height:4px;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden;}
+.tbar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,#00f560,#a0ff60);}
+
+.vtag{font-size:8px;padding:2px 7px;border-radius:4px;display:inline-block;margin-right:4px;margin-top:4px;}
+
+/* health mock */
+.hw-r{display:flex;gap:6px;margin-bottom:8px;}
+.hw-c{flex:1;background:rgba(255,255,255,0.04);border-radius:10px;padding:8px 6px;border:1px solid rgba(255,255,255,0.06);}
+.hw-ic{font-size:14px;margin-bottom:2px;}
+.hw-v{font-size:13px;font-weight:700;color:var(--pink);}
+.hw-u{font-size:8px;color:var(--muted);}
+.hw-apt{background:rgba(255,255,255,0.03);border-radius:8px;padding:7px;display:flex;align-items:center;gap:6px;margin-bottom:5px;}
+.hw-apt-d{width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+.hw-apt-t{font-size:9px;color:var(--muted2);flex:1;}
+.hw-apt-time{font-size:8px;color:var(--cyan);}
+
+/* spotify mock */
+.sp-cov{width:80px;height:80px;border-radius:10px;margin:0 auto 8px;background:linear-gradient(135deg,#0a3a0a,#1db954);display:flex;align-items:center;justify-content:center;font-size:26px;}
+.sp-tr{font-size:12px;font-weight:700;text-align:center;margin-bottom:2px;}
+.sp-ar{font-size:10px;color:var(--muted);text-align:center;margin-bottom:8px;}
+.sp-prog{height:3px;background:rgba(255,255,255,0.1);border-radius:2px;margin-bottom:4px;}
+.sp-pf{height:100%;width:42%;background:#1db954;border-radius:2px;}
+.sp-ctrl{display:flex;justify-content:center;gap:14px;font-size:16px;}
+
+/* amazon mock */
+.amz-s{background:rgba(255,153,0,0.08);border-radius:8px;padding:5px 8px;font-size:9px;color:var(--muted);margin-bottom:8px;border:1px solid rgba(255,153,0,0.15);}
+.amz-p{background:rgba(255,255,255,0.03);border-radius:8px;padding:7px;display:flex;gap:6px;margin-bottom:5px;}
+.amz-th{width:32px;height:32px;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.amz-n{font-size:9px;color:var(--text);margin-bottom:2px;}
+.amz-pr{font-size:11px;font-weight:700;color:#ff9900;}
+.amz-st{font-size:8px;color:#ff9900;}
+
+/* erp mock */
+.erp-t{display:flex;gap:4px;margin-bottom:8px;}
+.erp-tb{font-size:8px;padding:3px 8px;border-radius:20px;}
+.erp-row{display:flex;gap:4px;margin-bottom:4px;}
+.erp-c{flex:1;font-size:8px;padding:3px 5px;background:rgba(255,255,255,0.03);border-radius:4px;color:var(--muted2);}
+.erp-b{font-size:7px;padding:2px 6px;border-radius:3px;}
+
+/* ─── DESIGN SECTION ─── */
+#uiux{background:var(--bg2);}
+
+.design-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:16px;margin-top:3rem;
+}
+.dcard{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;overflow:hidden;
+  transition:transform 0.3s,border-color 0.3s,box-shadow 0.3s;
+  cursor:pointer;
+}
+.dcard:hover{
+  transform:translateY(-6px);
+  border-color:rgba(255,45,120,0.3);
+  box-shadow:0 20px 60px rgba(255,45,120,0.1);
+}
+.dcard-preview{height:160px;overflow:hidden;position:relative;}
+.dcard-body{padding:1.2rem 1.4rem;}
+.dcard-title{font-size:14px;font-weight:700;margin-bottom:3px;}
+.dcard-sub{font-size:11px;color:var(--muted);}
+
+/* Preview mini UIs */
+.prev-health{background:#0a1520;height:100%;padding:12px;}
+.prev-music{background:#0a1a0a;height:100%;padding:12px;}
+.prev-amz{background:#1a0e08;height:100%;padding:12px;}
+.prev-proc{background:#080f08;height:100%;padding:12px;}
+.prev-erp{background:#0a0f0a;height:100%;padding:12px;}
+.prev-well{background:#100a18;height:100%;padding:12px;}
+
+/* ─── ACHIEVEMENTS ─── */
+#achievements{background:var(--bg);}
+
+.ach-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:16px;margin-top:3rem;
+}
+.ach-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:2.5rem;
+  position:relative;overflow:hidden;
+  transition:transform 0.3s,box-shadow 0.3s;
+}
+.ach-card::after{
+  content:'';position:absolute;
+  top:-50%;left:-50%;width:200%;height:200%;
+  background:conic-gradient(from 180deg,transparent 60%,rgba(168,85,247,0.05),transparent 80%);
+  animation:spinGlow 8s linear infinite;
+  pointer-events:none;
+}
+@keyframes spinGlow{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+
+.ach-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 20px 60px rgba(168,85,247,0.15);
+}
+.ach-emoji{font-size:36px;margin-bottom:1rem;display:block;}
+.ach-title{
+  font-family:'Unbounded',sans-serif;
+  font-size:20px;font-weight:700;letter-spacing:-0.5px;margin-bottom:0.3rem;
+}
+.ach-org{
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--pink);margin-bottom:0.8rem;
+}
+.ach-desc{font-size:13px;color:var(--muted2);line-height:1.8;}
+
+/* ─── CONTACT ─── */
+#contact{
+  background:var(--bg2);
+  text-align:center;
+  padding:8rem 3rem;
+  position:relative;overflow:hidden;
+}
+#contact::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(168,85,247,0.08) 0%,transparent 70%);
+}
+.contact-inner{position:relative;z-index:2;}
+.contact-big{
+  font-family:'Unbounded',sans-serif;
+  font-size:clamp(13px,2.5vw,22px);
+  font-weight:700;letter-spacing:-0.5px;
+  background:linear-gradient(135deg,var(--pink),var(--purple),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  text-decoration:none;
+  display:block;margin:1.5rem auto 2.5rem;
+  transition:opacity 0.2s;
+}
+.contact-big:hover{opacity:0.7;}
+.contact-sub{font-size:15px;color:var(--muted2);max-width:420px;margin:0 auto 0.5rem;line-height:1.8;}
+
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-top:2rem;}
+.contact-link{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 22px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border2);
+  border-radius:100px;
+  color:var(--text);text-decoration:none;
+  font-size:12px;font-weight:500;letter-spacing:1px;
+  text-transform:uppercase;
+  transition:all 0.2s;
+}
+.contact-link:hover{
+  background:rgba(255,45,120,0.08);
+  border-color:rgba(255,45,120,0.3);
+  color:var(--pink);
+  transform:translateY(-2px);
+}
+.contact-link svg{width:14px;height:14px;fill:currentColor;}
+
+.phone-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 20px;
+  background:rgba(0,245,212,0.06);
+  border:1px solid rgba(0,245,212,0.15);
+  border-radius:100px;
+  color:var(--cyan);
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;letter-spacing:1px;
+  margin-top:1.5rem;
+  text-decoration:none;
+  transition:background 0.2s;
+}
+.phone-tag:hover{background:rgba(0,245,212,0.1);}
+
+/* ─── FOOTER ─── */
+footer{
+  border-top:1px solid var(--border);
+  padding:1.5rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--bg);
+}
+.foot-copy{font-size:11px;color:var(--muted);}
+.foot-right{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.vis{opacity:1;transform:translateY(0);}
+
+/* ─── PROCESS ─── */
+.process-row{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:16px;margin-top:3rem;
+}
+.proc-step{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:2rem 1.5rem;
+  position:relative;overflow:hidden;
+  transition:transform 0.3s,border-color 0.3s;
+}
+.proc-step:hover{transform:translateY(-4px);border-color:rgba(0,245,212,0.3);}
+.proc-num-bg{
+  font-family:'Unbounded',sans-serif;
+  font-size:80px;font-weight:900;
+  color:rgba(255,255,255,0.03);
+  position:absolute;bottom:-20px;right:-10px;line-height:1;
+  letter-spacing:-4px;
+}
+.proc-icon{font-size:22px;margin-bottom:1rem;}
+.proc-title{font-size:14px;font-weight:700;margin-bottom:0.4rem;}
+.proc-desc{font-size:12px;color:var(--muted2);line-height:1.7;}
+
+/* ─── SCROLL LINE ─── */
+.scroll-ind{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  opacity:0;animation:fadeUp 0.7s ease 1.1s forwards;
+}
+.scroll-bar{
+  width:1px;height:46px;
+  background:linear-gradient(to bottom,var(--pink),transparent);
+  animation:scrollPulse 2s ease infinite;
+}
+.scroll-txt{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+@keyframes scrollPulse{0%,100%{opacity:0.3;}50%{opacity:1;}}
+
+/* ─── GLOW LINES ─── */
+.line-accent{
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--pink),var(--purple),transparent);
+  opacity:0.3;
+  margin:0;
+}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1100px){
+  .hero-float{display:none;}
+  .bento{grid-template-columns:repeat(3,1fr);}
+  .bc-1,.bc-2,.bc-3,.bc-4,.bc-5,.bc-6,.bc-7,.bc-8{grid-column:span 3;}
+  .bc-4,.bc-5{grid-column:span 3;}
+}
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  section{padding:5rem 1.5rem;}
+  .pcard{grid-template-columns:1fr;}
+  .pcard.rev{direction:ltr;}
+  .pcard-vis{min-height:240px;}
+  .design-grid{grid-template-columns:1fr 1fr;}
+  .ach-grid{grid-template-columns:1fr;}
+  .process-row{grid-template-columns:1fr 1fr;}
+  .bento{grid-template-columns:1fr 1fr;}
+  .bc-1,.bc-2,.bc-3,.bc-4,.bc-5,.bc-6,.bc-7,.bc-8{grid-column:span 2;}
+}
+@media(max-width:600px){
+  .hero{padding:7rem 1.5rem 4rem;}
+  .hero-name{letter-spacing:-2px;}
+  .bento{grid-template-columns:1fr;}
+  .bc-1,.bc-2,.bc-3,.bc-4,.bc-5,.bc-6,.bc-7,.bc-8{grid-column:span 1;}
+  .design-grid{grid-template-columns:1fr;}
+  .process-row{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:0.5rem;text-align:center;}
+  .hero-stats{gap:1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">NS✦</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#uiux">Design</a></li>
+    <li><a href="#achievements">Awards</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire me</a>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero" id="home">
+  <div class="hero-glow-1"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-glow-3"></div>
+
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      iOS Developer &amp; UI/UX Designer · Available for internships
+    </div>
+
+    <h1 class="hero-name">
+      <span class="grad">Nandini</span><br>
+      <span class="grad">Sharma</span>
+    </h1>
+
+    <p class="hero-role">
+      Building <span>pixel-perfect</span> iOS apps
+    </p>
+
+    <p class="hero-bio">
+      CS undergrad with 9.5 CGPA shipping real products — from AI proctoring engines to luxury healthcare dashboards. Swift + Figma, cover to cover.
+    </p>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">9.5</span>
+        <span class="hero-stat-lbl">CGPA</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">5+</span>
+        <span class="hero-stat-lbl">Projects</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">2×</span>
+        <span class="hero-stat-lbl">IIT Finalist</span>
+      </div>
+    </div>
+
+    <div class="hero-buttons">
+      <a href="#projects" class="btn-main">See My Work</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+
+  <!-- floating right panel -->
+  <div class="hero-float">
+    <div class="float-pill">
+      <span style="width:6px;height:6px;background:var(--cyan);border-radius:50%;box-shadow:0 0 8px var(--cyan);"></span>
+      Open to opportunities
+    </div>
+    <div class="float-card">
+      <div class="float-card-label">Trust Score</div>
+      <div class="float-card-val" style="color:var(--cyan);">87%</div>
+      <div class="float-card-sub">Check-Mate Proctoring</div>
+    </div>
+    <div class="float-card">
+      <div class="float-card-label">Current stack</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;">
+        <span class="chip" style="color:var(--pink);border-color:rgba(255,45,120,0.3);">Swift</span>
+        <span class="chip" style="color:var(--cyan);border-color:rgba(0,245,212,0.3);">SwiftUI</span>
+        <span class="chip">Figma</span>
+        <span class="chip">Firebase</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-ind">
+    <div class="scroll-txt">Scroll</div>
+    <div class="scroll-bar"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Swift</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">SwiftUI</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Figma</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">UIKit</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">OpenCV</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">MediaPipe</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Firebase</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">WCAG 2.1</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Apple HIG</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">MVVM</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Human-Centered Design</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Flask</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Django</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Python</span><span class="marquee-sep">✦</span>
+    <!-- duplicate -->
+    <span class="marquee-item">Swift</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">SwiftUI</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Figma</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">UIKit</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">OpenCV</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">MediaPipe</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Firebase</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">WCAG 2.1</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Apple HIG</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">MVVM</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Human-Centered Design</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Flask</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Django</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Python</span><span class="marquee-sep">✦</span>
+  </div>
+</div>
+
+<!-- ═══════════ SKILLS ═══════════ -->
+<section id="skills">
+  <div class="container">
+    <div class="reveal">
+      <div class="tag">// 01 — Capabilities</div>
+      <h2 class="section-h">What I <span class="hi">bring</span></h2>
+      <p class="section-sub">From native iOS to AI pipelines — I design it first, then build it for real.</p>
+    </div>
+
+    <div class="bento reveal">
+
+      <div class="bento-card bc-1">
+        <div class="bento-icon bi-pink">🍎</div>
+        <div class="bento-title">iOS Development</div>
+        <div class="bento-desc">Native apps built with Swift + SwiftUI following Apple HIG and MVVM.</div>
+        <div class="chips">
+          <span class="chip">Swift</span><span class="chip">SwiftUI</span><span class="chip">UIKit</span><span class="chip">Xcode</span><span class="chip">CoreData</span>
+        </div>
+      </div>
+
+      <div class="bento-card bc-2">
+        <div class="bento-icon bi-purple">✦</div>
+        <div class="bento-title">UI/UX Design</div>
+        <div class="bento-desc">Research → wireframes → hi-fi Figma prototypes with WCAG 2.1 compliance.</div>
+        <div class="chips">
+          <span class="chip">Figma</span><span class="chip">Adobe XD</span><span class="chip">Prototyping</span><span class="chip">WCAG</span>
+        </div>
+      </div>
+
+      <div class="bento-card bc-3">
+        <div class="bento-icon bi-cyan">🤖</div>
+        <div class="bento-title">AI & CV</div>
+        <div class="bento-desc">Real-time face detection, gaze tracking & pose estimation with OpenCV + MediaPipe.</div>
+        <div class="chips">
+          <span class="chip">OpenCV</span><span class="chip">MediaPipe</span><span class="chip">Python</span><span class="chip">NumPy</span>
+        </div>
+      </div>
+
+      <!-- Big number card -->
+      <div class="bento-card bc-4" style="background:linear-gradient(135deg,rgba(255,45,120,0.08),rgba(168,85,247,0.08));border-color:rgba(168,85,247,0.2);">
+        <div class="big-num">9.5</div>
+        <div style="font-size:12px;color:var(--muted2);margin-top:8px;letter-spacing:1px;text-transform:uppercase;">CGPA · B.Tech CS</div>
+        <div style="margin-top:1rem;display:flex;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:11px;color:var(--pink);">🏆 IIT Delhi Finalist</span>
+          <span style="font-size:11px;color:var(--purple);">🥇 IIT BHU Finalist</span>
+        </div>
+      </div>
+
+      <div class="bento-card bc-5">
+        <div class="bento-icon bi-yellow">☁️</div>
+        <div class="bento-title">Backend & Cloud</div>
+        <div class="bento-desc">Full-stack with Flask, Firebase, Django + real-time SocketIO pipelines.</div>
+        <div class="chips">
+          <span class="chip">Flask</span><span class="chip">Firebase</span><span class="chip">Django</span><span class="chip">SocketIO</span><span class="chip">SQLite</span>
+        </div>
+      </div>
+
+      <div class="bento-card bc-6">
+        <div class="bento-icon bi-pink">♿</div>
+        <div class="bento-title">Accessibility</div>
+        <div class="bento-desc">VoiceOver, Dynamic Type, semantic markup — inclusive by default.</div>
+        <div class="chips">
+          <span class="chip">VoiceOver</span><span class="chip">Dynamic Type</span><span class="chip">A11y</span>
+        </div>
+      </div>
+
+      <div class="bento-card bc-7">
+        <div class="bento-icon bi-orange">📐</div>
+        <div class="bento-title">Design Systems</div>
+        <div class="bento-desc">Scalable component libraries, auto-layout, and design tokens in Figma.</div>
+        <div class="chips">
+          <span class="chip">Components</span><span class="chip">Tokens</span><span class="chip">Auto-layout</span>
+        </div>
+      </div>
+
+      <div class="bento-card bc-8" style="background:linear-gradient(135deg,rgba(0,245,212,0.06),rgba(59,130,246,0.06));border-color:rgba(0,245,212,0.15);">
+        <div style="font-size:11px;color:var(--cyan);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.6rem;font-family:'JetBrains Mono',monospace;">Currently learning</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div style="font-size:13px;color:var(--text);">🔷 SwiftData</div>
+          <div style="font-size:13px;color:var(--text);">🔷 Vision Pro / visionOS</div>
+          <div style="font-size:13px;color:var(--text);">🔷 Core ML on-device</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="line-accent"></div>
+
+<!-- ═══════════ PROJECTS ═══════════ -->
+<section id="projects">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem;" class="reveal">
+      <div>
+        <div class="tag">// 02 — Selected Work</div>
+        <h2 class="section-h">Projects that <span class="hi">ship</span></h2>
+      </div>
+      <p style="font-size:13px;color:var(--muted2);max-width:360px;line-height:1.8;">AI proctoring engines to luxury healthcare dashboards — every project pushed boundaries.</p>
+    </div>
+
+    <!-- PROJECT 1 -->
+    <div class="pcard reveal">
+      <div class="pcard-vis">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,245,100,0.08) 0%,transparent 70%);"></div>
+        <div class="pmock" style="border-color:rgba(0,245,100,0.25);">
+          <div class="pm-head">
+            <span class="pm-title" style="color:#00f560;">Check-Mate</span>
+            <div class="pm-dot" style="background:#00f560;box-shadow:0 0 6px #00f560;"></div>
+          </div>
+          <div class="scan-box"><div class="scan-line-anim"></div>LIVE FEED</div>
+          <div class="tbar-row">
+            <div class="tbar-top"><span>Trust Score</span><span style="color:#00f560;font-weight:700;">78%</span></div>
+            <div class="tbar-bg"><div class="tbar-fill" style="width:78%;"></div></div>
+          </div>
+          <div>
+            <span class="vtag" style="background:rgba(0,245,100,0.12);color:#00f560;">Face ✓</span>
+            <span class="vtag" style="background:rgba(255,45,120,0.12);color:var(--pink);">Gaze −5</span>
+            <span class="vtag" style="background:rgba(0,245,100,0.12);color:#00f560;">Audio ✓</span>
+          </div>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <div>
+          <div class="pcard-num">01 / 05</div>
+          <div class="pcard-type">AI · Computer Vision · Full-Stack</div>
+          <h3 class="pcard-title">Check-Mate<br>Proctoring System</h3>
+          <p class="pcard-desc">AI-powered online exam proctoring with dual-layer monitoring — Python backend (OpenCV + MediaPipe) and browser-side face-api.js. Penalty-based live trust scoring with real-time violation logging.</p>
+          <div class="tech-stack">
+            <span class="tech">Python</span><span class="tech">Flask</span><span class="tech">OpenCV</span><span class="tech">MediaPipe</span><span class="tech">SocketIO</span><span class="tech">face-api.js</span>
+          </div>
+          <ul class="highlights">
+            <li>468-point FaceMesh for head pose & gaze estimation</li>
+            <li>Dual-layer architecture: backend + browser sync</li>
+            <li>70+ question bank, shuffled per session</li>
+            <li>Auto-terminate at trust score below 30%</li>
+            <li>Live violation screenshots via OpenCV capture</li>
+          </ul>
+        </div>
+        <a href="https://online-exam-proctoring-system-checkmate-2.onrender.com" target="_blank" class="plink">Live Demo</a>
+      </div>
+    </div>
+
+    <!-- PROJECT 2 -->
+    <div class="pcard rev reveal">
+      <div class="pcard-vis">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(255,45,120,0.08) 0%,transparent 70%);"></div>
+        <div class="pmock" style="border-color:rgba(255,45,120,0.2);">
+          <div class="pm-head">
+            <span class="pm-title" style="color:var(--pink);">CircleWell</span>
+            <div class="pm-dot" style="background:var(--pink);"></div>
+          </div>
+          <div class="hw-r">
+            <div class="hw-c"><div class="hw-ic">❤️</div><div class="hw-v">72</div><div class="hw-u">bpm</div></div>
+            <div class="hw-c"><div class="hw-ic">🩺</div><div class="hw-v" style="font-size:11px;">118/76</div><div class="hw-u">mmHg</div></div>
+          </div>
+          <div class="hw-apt">
+            <div class="hw-apt-d" style="background:var(--pink);"></div>
+            <span class="hw-apt-t">Dr. Mehta · Cardiology</span>
+            <span class="hw-apt-time">10:30</span>
+          </div>
+          <div class="hw-apt">
+            <div class="hw-apt-d" style="background:var(--blue);"></div>
+            <span class="hw-apt-t">Lab Results · Pending</span>
+            <span class="hw-apt-time">Today</span>
+          </div>
+          <div style="margin-top:8px;font-size:8px;color:var(--muted);border-top:1px solid rgba(255,255,255,0.05);padding-top:8px;">
+            <span style="color:#00f560;">● AI Assistant</span> · Ready
+          </div>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <div>
+          <div class="pcard-num">02 / 05</div>
+          <div class="pcard-type">Healthcare · Dashboard · Firebase</div>
+          <h3 class="pcard-title">CircleWell<br>Healthcare OS</h3>
+          <p class="pcard-desc">Premium all-in-one healthcare platform with luxury-grade UI. Real-time health analytics, appointment management, medical records vault, and Claude-powered AI health assistant.</p>
+          <div class="tech-stack">
+            <span class="tech">HTML/CSS/JS</span><span class="tech">Firebase</span><span class="tech">Chart.js</span><span class="tech">Claude API</span>
+          </div>
+          <ul class="highlights">
+            <li>11-page full-featured healthcare dashboard</li>
+            <li>Firebase Auth + Firestore real-time backend</li>
+            <li>Vitals tracking, mood logs, insurance management</li>
+            <li>AI health assistant powered by Claude API</li>
+            <li>Emergency SOS with medical ID sharing</li>
+          </ul>
+        </div>
+        <a href="#" class="plink">View Project</a>
+      </div>
+    </div>
+
+    <!-- PROJECT 3 -->
+    <div class="pcard reveal">
+      <div class="pcard-vis">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(29,185,84,0.08) 0%,transparent 70%);"></div>
+        <div class="pmock" style="border-color:rgba(29,185,84,0.2);">
+          <div class="pm-head">
+            <span class="pm-title" style="color:#1db954;">Spotify</span>
+            <div class="pm-dot" style="background:#1db954;"></div>
+          </div>
+          <div class="sp-cov">🎵</div>
+          <div class="sp-tr">Blinding Lights</div>
+          <div class="sp-ar">The Weeknd</div>
+          <div class="sp-prog"><div class="sp-pf"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-bottom:8px;"><span>1:24</span><span>3:45</span></div>
+          <div class="sp-ctrl"><span>⏮</span><span style="color:#1db954;font-size:18px;">⏸</span><span>⏭</span></div>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <div>
+          <div class="pcard-num">03 / 05</div>
+          <div class="pcard-type">iOS · Swift · UI Clone</div>
+          <h3 class="pcard-title">Spotify iOS<br>Clone</h3>
+          <p class="pcard-desc">Pixel-perfect Spotify iOS clone in Swift, replicating core playback UX, navigation hierarchy, and dynamic UI components with custom audio visualization.</p>
+          <div class="tech-stack">
+            <span class="tech">Swift</span><span class="tech">UIKit</span><span class="tech">AVFoundation</span><span class="tech">Figma</span>
+          </div>
+          <ul class="highlights">
+            <li>Custom audio player with waveform visualization</li>
+            <li>Tab-bar navigation matching native Spotify UX</li>
+            <li>Dynamic blur + color-extraction from album art</li>
+            <li>Full component library in Figma first</li>
+          </ul>
+        </div>
+        <a href="#" class="plink">View Project</a>
+      </div>
+    </div>
+
+    <!-- PROJECT 4 -->
+    <div class="pcard rev reveal">
+      <div class="pcard-vis">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(255,153,0,0.07) 0%,transparent 70%);"></div>
+        <div class="pmock" style="border-color:rgba(255,153,0,0.2);">
+          <div class="pm-head">
+            <span class="pm-title" style="color:#ff9900;font-size:14px;font-weight:800;">amazon</span>
+            <div class="pm-dot" style="background:#ff9900;"></div>
+          </div>
+          <div class="amz-s">🔍  Search Amazon...</div>
+          <div class="amz-p">
+            <div class="amz-th" style="background:rgba(255,153,0,0.1);">📱</div>
+            <div><div class="amz-n">iPhone 15 Pro Max</div><div class="amz-st">★★★★★</div><div class="amz-pr">₹1,34,900</div></div>
+          </div>
+          <div class="amz-p">
+            <div class="amz-th" style="background:rgba(255,153,0,0.1);">🎧</div>
+            <div><div class="amz-n">AirPods Pro 2nd Gen</div><div class="amz-st">★★★★☆</div><div class="amz-pr">₹24,900</div></div>
+          </div>
+          <div style="background:rgba(255,153,0,0.12);border-radius:8px;padding:7px;text-align:center;margin-top:6px;font-size:9px;color:#ff9900;font-weight:700;">Add to Cart</div>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <div>
+          <div class="pcard-num">04 / 05</div>
+          <div class="pcard-type">iOS · Swift · E-Commerce</div>
+          <h3 class="pcard-title">Amazon iOS<br>Clone</h3>
+          <p class="pcard-desc">Full-featured Amazon iOS clone with product browsing, cart management, and checkout flow. Complex nested navigation, UICollectionView layouts, and e-commerce UX patterns.</p>
+          <div class="tech-stack">
+            <span class="tech">Swift</span><span class="tech">UIKit</span><span class="tech">CoreData</span><span class="tech">REST API</span>
+          </div>
+          <ul class="highlights">
+            <li>Compositional CollectionView layouts</li>
+            <li>Cart persistence with CoreData</li>
+            <li>Custom search bar with live filtering</li>
+            <li>Mapped all UX flows in Figma first</li>
+          </ul>
+        </div>
+        <a href="#" class="plink">View Project</a>
+      </div>
+    </div>
+
+    <!-- PROJECT 5 -->
+    <div class="pcard reveal">
+      <div class="pcard-vis">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(100,200,100,0.07) 0%,transparent 70%);"></div>
+        <div class="pmock" style="border-color:rgba(100,200,100,0.2);">
+          <div class="pm-head">
+            <span class="pm-title" style="color:#64c864;font-size:11px;">College ERP</span>
+            <div class="pm-dot" style="background:#64c864;"></div>
+          </div>
+          <div class="erp-t">
+            <div class="erp-tb" style="background:rgba(100,200,100,0.15);color:#64c864;">Attendance</div>
+            <div class="erp-tb" style="color:var(--muted);">Marks</div>
+            <div class="erp-tb" style="color:var(--muted);">Timetable</div>
+          </div>
+          <div class="erp-row">
+            <div class="erp-c" style="color:var(--text);font-weight:600;">Student</div>
+            <div class="erp-c" style="color:var(--text);font-weight:600;">Present</div>
+            <div class="erp-c" style="color:var(--text);font-weight:600;">%</div>
+          </div>
+          <div class="erp-row"><div class="erp-c">Samarth K.</div><div class="erp-c">42/48</div><div class="erp-c"><span class="erp-b" style="background:rgba(100,200,100,0.15);color:#64c864;">87%</span></div></div>
+          <div class="erp-row"><div class="erp-c">Priya M.</div><div class="erp-c">38/48</div><div class="erp-c"><span class="erp-b" style="background:rgba(255,200,0,0.15);color:#ffc800;">79%</span></div></div>
+          <div class="erp-row"><div class="erp-c">Ravi S.</div><div class="erp-c">29/48</div><div class="erp-c"><span class="erp-b" style="background:rgba(255,80,80,0.15);color:#ff5050;">60%</span></div></div>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <div>
+          <div class="pcard-num">05 / 05</div>
+          <div class="pcard-type">Django · Full-Stack · Web App</div>
+          <h3 class="pcard-title">College<br>Management ERP</h3>
+          <p class="pcard-desc">Full-stack college management system built on Django. Role-based dashboards for attendance, grades, and timetable management with dual roles: student & teacher.</p>
+          <div class="tech-stack">
+            <span class="tech">Django</span><span class="tech">Python</span><span class="tech">SQLite</span><span class="tech">HTML/CSS</span>
+          </div>
+          <ul class="highlights">
+            <li>Dual role system: student & teacher dashboards</li>
+            <li>Attendance tracking with % calculation</li>
+            <li>Marks entry and timetable management</li>
+            <li>Django ORM with relational data modeling</li>
+          </ul>
+        </div>
+        <a href="#" class="plink">View Project</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="line-accent"></div>
+
+<!-- ═══════════ DESIGN ═══════════ -->
+<section id="uiux">
+  <div class="container">
+    <div class="reveal">
+      <div class="tag">// 03 — Design Work</div>
+      <h2 class="section-h">Figma <span class="hi">screens</span></h2>
+      <p class="section-sub">Every project starts with Figma. Here's a peek at the UI thinking behind the code.</p>
+    </div>
+
+    <div class="design-grid reveal">
+      <div class="dcard">
+        <div class="dcard-preview">
+          <div class="prev-health">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span style="font-size:10px;font-weight:700;color:#6baed6;">CircleWell</span>
+              <span style="font-size:9px;color:var(--muted);">Dashboard</span>
+            </div>
+            <div style="display:flex;gap:5px;margin-bottom:6px;">
+              <div style="flex:1;background:rgba(107,174,214,0.1);border-radius:6px;padding:6px;"><div style="font-size:14px;font-weight:700;color:#6baed6;">72</div><div style="font-size:7px;color:var(--muted);">Heart Rate</div></div>
+              <div style="flex:1;background:rgba(107,174,214,0.1);border-radius:6px;padding:6px;"><div style="font-size:14px;font-weight:700;color:#6baed6;">98%</div><div style="font-size:7px;color:var(--muted);">SpO₂</div></div>
+              <div style="flex:1;background:rgba(107,174,214,0.1);border-radius:6px;padding:6px;"><div style="font-size:14px;font-weight:700;color:#6baed6;">7.4h</div><div style="font-size:7px;color:var(--muted);">Sleep</div></div>
+            </div>
+            <div style="height:32px;background:rgba(107,174,214,0.05);border-radius:6px;display:flex;align-items:center;padding:0 8px;">
+              <svg width="100%" height="20" viewBox="0 0 140 20"><polyline points="0,14 15,10 25,16 35,6 45,12 55,4 65,10 75,2 85,8 95,5 110,12 140,8" fill="none" stroke="rgba(107,174,214,0.7)" stroke-width="1.5"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="dcard-body">
+          <div class="dcard-title">Healthcare Dashboard</div>
+          <div class="dcard-sub">CircleWell · Figma + Firebase</div>
+        </div>
+      </div>
+
+      <div class="dcard">
+        <div class="dcard-preview">
+          <div class="prev-music">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+              <div style="width:36px;height:36px;border-radius:6px;background:linear-gradient(135deg,#0a3a0a,#1db954);display:flex;align-items:center;justify-content:center;font-size:16px;">🎵</div>
+              <div><div style="font-size:11px;font-weight:700;">Blinding Lights</div><div style="font-size:9px;color:var(--muted);">The Weeknd</div></div>
+            </div>
+            <div style="font-size:9px;padding:4px 0;color:rgba(255,255,255,0.4);border-bottom:1px solid rgba(255,255,255,0.05);">1 — Starboy · 3:50</div>
+            <div style="font-size:9px;padding:4px 0;color:#1db954;border-bottom:1px solid rgba(255,255,255,0.05);background:rgba(29,185,84,0.07);">▶ 2 — Blinding Lights</div>
+            <div style="font-size:9px;padding:4px 0;color:rgba(255,255,255,0.4);">3 — Save Your Tears · 3:35</div>
+          </div>
+        </div>
+        <div class="dcard-body">
+          <div class="dcard-title">Spotify iOS Clone</div>
+          <div class="dcard-sub">Swift · UIKit · Figma UI Kit</div>
+        </div>
+      </div>
+
+      <div class="dcard">
+        <div class="dcard-preview">
+          <div class="prev-amz">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span style="font-size:14px;font-weight:800;color:#ff9900;">amazon</span>
+              <span style="font-size:10px;color:rgba(255,153,0,0.6);">🛒 3</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+              <div style="background:rgba(255,153,0,0.07);border-radius:7px;padding:7px;text-align:center;"><div style="font-size:18px;margin-bottom:3px;">📱</div><div style="font-size:8px;color:rgba(255,255,255,0.6);">iPhone 15</div><div style="font-size:10px;font-weight:700;color:#ff9900;">₹1,34,900</div></div>
+              <div style="background:rgba(255,153,0,0.07);border-radius:7px;padding:7px;text-align:center;"><div style="font-size:18px;margin-bottom:3px;">🎧</div><div style="font-size:8px;color:rgba(255,255,255,0.6);">AirPods Pro</div><div style="font-size:10px;font-weight:700;color:#ff9900;">₹24,900</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="dcard-body">
+          <div class="dcard-title">Amazon iOS Clone</div>
+          <div class="dcard-sub">Swift · UIKit · E-Commerce UX</div>
+        </div>
+      </div>
+
+      <div class="dcard">
+        <div class="dcard-preview">
+          <div class="prev-proc">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span style="font-size:10px;font-weight:700;color:#00f560;">⬡ Check-Mate</span>
+              <span style="font-size:8px;padding:2px 8px;background:rgba(0,245,96,0.12);color:#00f560;border-radius:10px;">CLEAN</span>
+            </div>
+            <div style="height:44px;background:rgba(0,25,8,0.8);border-radius:7px;border:1px solid rgba(0,245,96,0.2);display:flex;align-items:center;justify-content:center;font-size:8px;color:rgba(0,245,96,0.6);letter-spacing:2px;margin-bottom:8px;">MONITORING ACTIVE</div>
+            <div style="font-size:8px;color:rgba(255,255,255,0.4);margin-bottom:3px;">Trust Score — 78%</div>
+            <div style="height:4px;background:rgba(255,255,255,0.08);border-radius:2px;margin-bottom:6px;"><div style="height:100%;width:78%;background:linear-gradient(90deg,#00f560,#a0ff60);border-radius:2px;"></div></div>
+          </div>
+        </div>
+        <div class="dcard-body">
+          <div class="dcard-title">Check-Mate UI</div>
+          <div class="dcard-sub">Flask · Dark cyberpunk theme</div>
+        </div>
+      </div>
+
+      <div class="dcard">
+        <div class="dcard-preview">
+          <div class="prev-erp">
+            <div style="font-size:10px;font-weight:700;color:#64c864;margin-bottom:8px;">🎓 College ERP</div>
+            <div style="display:flex;gap:4px;margin-bottom:7px;">
+              <span style="font-size:8px;padding:3px 8px;background:rgba(100,200,100,0.2);color:#64c864;border-radius:10px;">Attendance</span>
+              <span style="font-size:8px;padding:3px 8px;color:rgba(255,255,255,0.3);">Marks</span>
+            </div>
+            <div style="display:flex;gap:4px;margin-bottom:4px;align-items:center;"><div style="width:5px;height:5px;border-radius:50%;background:#64c864;flex-shrink:0;"></div><div style="flex:1;font-size:8px;color:rgba(255,255,255,0.5);background:rgba(255,255,255,0.03);padding:3px 5px;border-radius:3px;">Samarth K.</div><div style="font-size:8px;color:#64c864;">87%</div></div>
+            <div style="display:flex;gap:4px;margin-bottom:4px;align-items:center;"><div style="width:5px;height:5px;border-radius:50%;background:#ffc800;flex-shrink:0;"></div><div style="flex:1;font-size:8px;color:rgba(255,255,255,0.5);background:rgba(255,255,255,0.03);padding:3px 5px;border-radius:3px;">Priya M.</div><div style="font-size:8px;color:#ffc800;">79%</div></div>
+            <div style="display:flex;gap:4px;align-items:center;"><div style="width:5px;height:5px;border-radius:50%;background:#ff5050;flex-shrink:0;"></div><div style="flex:1;font-size:8px;color:rgba(255,255,255,0.5);background:rgba(255,255,255,0.03);padding:3px 5px;border-radius:3px;">Ravi S.</div><div style="font-size:8px;color:#ff5050;">60%</div></div>
+          </div>
+        </div>
+        <div class="dcard-body">
+          <div class="dcard-title">College ERP System</div>
+          <div class="dcard-sub">Django · Role-based access</div>
+        </div>
+      </div>
+
+      <div class="dcard">
+        <div class="dcard-preview">
+          <div class="prev-well">
+            <div style="font-size:11px;font-weight:700;color:#c880e8;margin-bottom:8px;">Wellness OS</div>
+            <div style="width:48px;height:48px;border-radius:50%;border:3px solid rgba(200,128,232,0.25);border-top-color:#c880e8;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#c880e8;">82%</div>
+            <div style="display:flex;gap:4px;">
+              <div style="flex:1;background:rgba(200,128,232,0.08);border-radius:6px;padding:5px;text-align:center;"><div style="font-size:12px;font-weight:700;color:#c880e8;">8.2k</div><div style="font-size:7px;color:var(--muted);">Steps</div></div>
+              <div style="flex:1;background:rgba(200,128,232,0.08);border-radius:6px;padding:5px;text-align:center;"><div style="font-size:12px;font-weight:700;color:#c880e8;">7.4h</div><div style="font-size:7px;color:var(--muted);">Sleep</div></div>
+              <div style="flex:1;background:rgba(200,128,232,0.08);border-radius:6px;padding:5px;text-align:center;"><div style="font-size:12px;font-weight:700;color:#c880e8;">620</div><div style="font-size:7px;color:var(--muted);">Cal</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="dcard-body">
+          <div class="dcard-title">Wellness App Concept</div>
+          <div class="dcard-sub">Figma · Personal health OS</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Design Process -->
+    <div style="margin-top:5rem;" class="reveal">
+      <div class="tag">// Design Process</div>
+      <h2 class="section-h">How I <span class="hi">design</span></h2>
+    </div>
+    <div class="process-row reveal">
+      <div class="proc-step">
+        <div class="proc-num-bg">01</div>
+        <div class="proc-icon">🔍</div>
+        <div class="proc-title">Discover</div>
+        <div class="proc-desc">User research, competitive analysis, and problem framing. Who am I designing for?</div>
+      </div>
+      <div class="proc-step">
+        <div class="proc-num-bg">02</div>
+        <div class="proc-icon">✏️</div>
+        <div class="proc-title">Define</div>
+        <div class="proc-desc">Information architecture, user flows, and wireframes — every screen mapped before pixels.</div>
+      </div>
+      <div class="proc-step">
+        <div class="proc-num-bg">03</div>
+        <div class="proc-icon">✦</div>
+        <div class="proc-title">Design</div>
+        <div class="proc-desc">Hi-fi Figma screens with design tokens, component libraries, auto-layout for handoff.</div>
+      </div>
+      <div class="proc-step">
+        <div class="proc-num-bg">04</div>
+        <div class="proc-icon">🚀</div>
+        <div class="proc-title">Deliver</div>
+        <div class="proc-desc">Swift implementation, accessibility audit, then iterate on real feedback.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="line-accent"></div>
+
+<!-- ═══════════ ACHIEVEMENTS ═══════════ -->
+<section id="achievements">
+  <div class="container">
+    <div class="reveal">
+      <div class="tag">// 04 — Recognition</div>
+      <h2 class="section-h">Awards &amp; <span class="hi">milestones</span></h2>
+    </div>
+    <div class="ach-grid reveal">
+      <div class="ach-card">
+        <span class="ach-emoji">🏆</span>
+        <div class="ach-title">National Hackathon Finalist</div>
+        <div class="ach-org">IIT Delhi · Smart India Hackathon</div>
+        <div class="ach-desc">Reached national finals among 200+ competing teams. Pitched an AI-powered product to industry judges and IIT faculty.</div>
+      </div>
+      <div class="ach-card">
+        <span class="ach-emoji">🥇</span>
+        <div class="ach-title">National Hackathon Finalist</div>
+        <div class="ach-org">IIT BHU · TechFest</div>
+        <div class="ach-desc">Award-winning product pitch recognized for combining strong engineering with exceptional UI/UX design thinking.</div>
+      </div>
+      <div class="ach-card">
+        <span class="ach-emoji">⭐</span>
+        <div class="ach-title">9.5 CGPA</div>
+        <div class="ach-org">B.Tech CS · iOS Specialization</div>
+        <div class="ach-desc">Consistent academic excellence while simultaneously shipping real-world projects and competing nationally.</div>
+      </div>
+      <div class="ach-card">
+        <span class="ach-emoji">🎨</span>
+        <div class="ach-title">Best UI/UX Award</div>
+        <div class="ach-org">College Innovation Summit</div>
+        <div class="ach-desc">Recognized for outstanding human-centered design work — bridging beautiful interfaces with functional, accessible code.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="tag" style="margin:0 auto 1rem;">// 05 — Let's Work</div>
+    <h2 class="section-h" style="text-align:center;">Open to <span class="hi">opportunities</span></h2>
+    <p class="contact-sub">Seeking iOS developer & UI/UX design internships.<br>Let's build something people actually love.</p>
+    <a href="mailto:nandini.sharma.cs27@iilm.edu" class="contact-big">nandini.sharma.cs27@iilm.edu</a>
+
+    <div class="contact-links">
+      <a href="https://github.com/NANDINISHARMA04" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/nandini-sharma-9a5335216" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/NANDINISHARMA04" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
+        Resume
+      </a>
+    </div>
+
+    <div>
+      <a href="tel:+919569084867" class="phone-tag">
+        📱 +91 95690 84867
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-copy">© 2026 Nandini Sharma — iOS Developer & UI/UX Designer</div>
+  <div class="foot-right">9.5 CGPA · IIT Finalist · Swift · Figma</div>
+</footer>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if(e.isIntersecting){
+      setTimeout(() => e.target.classList.add('vis'), i * 60);
+    }
+  });
+}, {threshold: 0.08});
+reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
